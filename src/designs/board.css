@@ -1,0 +1,78 @@
+/* 3. Day board: dark, for a lobby or reception screen read from a distance.
+   Signature move: every clinician on one shared time axis, like a departures board turned on its side. */
+.board {
+  --bg: #10171c; --surface: #18222a; --sunk: #0b1115; --ink: #eef3f1; --muted: #9db0b3; --line: #2b3942;
+  --accent: #6fe0b5; --on-accent: #06281d; --focus: #6fe0b5;
+  --in: #6fe0b5; --in-bg: #143a31; --lim: #ffc670; --lim-bg: #45330f; --off: #9db0b3; --off-bg: #222e36;
+  --radius: 8px; --font: 'Public Sans', system-ui, sans-serif; --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  color-scheme: dark;
+}
+.board select { background-color: var(--surface); }
+.board .oform-error { color: #ff9a8f; }
+
+.board .seg button[aria-pressed="true"] { background: #2c3b45; box-shadow: none; }
+.board .btn-primary:hover { filter: brightness(1.08); }
+
+.bd-top { display: flex; align-items: center; padding: 16px 28px 6px; }
+.bd-top h1 { font-size: 22px; font-weight: 650; letter-spacing: -.01em; }
+.bd-top .modeswitch { margin-left: auto; }
+
+.bd-strip { display: flex; align-items: center; gap: 8px; padding: 10px 28px 16px; border-bottom: 1px solid var(--line); }
+.bd-days { flex: 1; display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; }
+.bd-days button { display: grid; justify-items: center; gap: 1px; padding: 8px 0 7px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--muted); transition: background-color .15s, border-color .15s, color .15s; }
+.bd-days button:hover { background: var(--surface); color: var(--ink); }
+.bd-days span { font-size: 12.5px; font-weight: 550; }
+.bd-days b { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+.bd-days small { font-size: 11.5px; }
+.bd-days .is-today span { color: var(--accent); }
+.bd-days button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.bd-days button[aria-selected="true"] b, .bd-days button[aria-selected="true"] span { color: var(--on-accent); }
+
+.bd-body { display: grid; grid-template-columns: minmax(760px, 1fr) 360px; min-height: calc(100vh - 40px - 150px); }
+.bd-main { padding: 22px 28px 28px; min-width: 0; }
+.bd-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.bd-head h2 { font-size: 38px; font-weight: 600; letter-spacing: -.025em; line-height: 1.05; }
+.bd-head p { color: var(--muted); font-size: 16px; }
+
+.bd-chart { position: relative; display: grid; grid-template-columns: 56px repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: auto max(400px, calc(100vh - 452px)); column-gap: 8px; }
+.bd-col-head { display: grid; justify-items: start; gap: 2px; padding: 0 2px 14px; min-width: 0; }
+.bd-col-head b { font-size: 14.5px; font-weight: 650; margin-top: 6px; line-height: 1.25; }
+.bd-col-head b em { font-style: normal; font-size: 11px; font-weight: 700; background: var(--accent); color: var(--on-accent); padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+.bd-col-head small { color: var(--muted); font-size: 12.5px; }
+.bd-col-head.is-off .avatar { filter: grayscale(1); opacity: .55; }
+.bd-col-head.is-off b { color: var(--muted); }
+.bd-axis, .bd-col { position: relative; grid-row: 2; }
+.bd-axis { grid-column: 1; }
+.bd-axis span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.bd-col { background: var(--sunk); border-radius: var(--radius); }
+.bd-col > i { position: absolute; left: 0; right: 0; border-top: 1px solid rgb(255 255 255 / .05); }
+.bd-block { position: absolute; left: 4px; right: 4px; display: flex; flex-direction: column; gap: 2px; padding: 10px 11px; border-radius: 6px; background: var(--in-bg); border: 1px solid #2a6b59; color: #d9f7ec; overflow: hidden; }
+.bd-block b { font-size: 14px; font-weight: 650; }
+.bd-block span { font-size: 12.5px; color: #a5d8c5; }
+.bd-block.is-limited { background: var(--lim-bg); border-color: #8a6a22; color: #ffe9c4; }
+.bd-block.is-limited span { color: var(--lim); font-weight: 600; }
+.bd-block.is-limited .bd-room { color: #d7bd8c; font-weight: 400; }
+.bd-block.is-appt { border-style: dashed; }
+.bd-away { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; padding: 10px; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 9px, rgb(255 255 255 / .03) 9px 10px); border-radius: var(--radius); }
+.bd-away b { font-weight: 600; font-size: 14px; }
+.bd-away span { font-size: 12.5px; }
+.bd-now { grid-row: 2; grid-column: 2 / -1; position: relative; pointer-events: none; z-index: 2; }
+.bd-now::before { content: ''; position: absolute; left: 0; right: 0; top: var(--y); border-top: 2px solid #ff8f7a; }
+.bd-now span { position: absolute; left: -54px; top: var(--y); transform: translateY(-50%); font-size: 11.5px; font-weight: 700; color: #1a0b07; background: #ff8f7a; padding: 2px 6px; border-radius: 4px; }
+
+.bd-side { padding: 24px; border-left: 1px solid var(--line); background: var(--surface); }
+.bd-side h2 { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+.bd-gap { margin-top: 30px !important; }
+.bd-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bd-notes li { padding: 12px 14px; border-radius: var(--radius); background: var(--lim-bg); border: 1px solid #6c5420; }
+.bd-notes li.is-off { background: var(--off-bg); border-color: var(--line); }
+.bd-notes b { display: block; font-weight: 650; }
+.bd-notes-what { display: block; font-size: 13.5px; color: var(--lim); font-weight: 600; }
+.bd-notes .is-off .bd-notes-what { color: var(--muted); }
+.bd-notes p { margin-top: 6px; font-size: 14px; color: #e6ddca; }
+.bd-usual { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.bd-usual li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.bd-usual li:last-child { border-bottom: 0; }
+.bd-usual span:last-child { color: var(--muted); }
+.bd-weekly { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 16px; }
+.bd-weekly summary { cursor: pointer; font-family: var(--display); font-size: 17px; font-weight: 600; margin-bottom: 6px; }

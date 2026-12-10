@@ -1,0 +1,14 @@
+@import './fonts.css';
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #16181a; }
+* { box-sizing: border-box; }
+
+/* Review bar: chrome for comparing the designs, not part of any design. */
+.review { position: sticky; top: 0; z-index: 50; height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 16px; background: #16181a; color: #c9cdd1; font: 500 13px/1 'Public Sans', system-ui, sans-serif; }
+.review a { color: inherit; text-decoration: none; height: 28px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 6px; white-space: nowrap; transition: background-color .15s, color .15s; }
+.review a:hover { background: #2a2e32; color: #fff; }
+.review a[aria-current="page"] { background: #f2f0ea; color: #16181a; }
+.review .review-home { font-weight: 650; color: #fff; margin-right: 10px; }
+.review button { margin-left: auto; height: 28px; padding: 0 10px; border: 1px solid #3a3f44; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.review button:hover { color: #fff; border-color: #6b7279; }
+.review :focus-visible { outline: 2px solid #f2f0ea; outline-offset: 2px; }

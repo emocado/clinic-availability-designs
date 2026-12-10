@@ -1,0 +1,85 @@
+/* 4. Profile: friendly and roomy, person first. Signature move: the next two weeks read as a list, notes in full. */
+.profile {
+  --bg: #eaf1ea; --surface: #fff; --sunk: #dfe9df; --ink: #14261c; --muted: #51655a; --line: #cfdccf;
+  --accent: #d6492c; --on-accent: #fff; --focus: #a8341c;
+  --in: #1c6b3f; --in-bg: #d9eedd; --lim: #8a4600; --lim-bg: #fde3bd; --off: #5b6b62; --off-bg: #e6ece6;
+  --radius: 12px; --font: 'Figtree', system-ui, sans-serif; --display: 'Figtree', system-ui, sans-serif;
+  font-size: 15.5px;
+}
+.profile .btn-primary:hover { filter: brightness(.94); }
+.pf-top { display: flex; align-items: center; padding: 18px 32px; }
+.pf-top h1 { font-size: 20px; font-weight: 750; letter-spacing: -.01em; color: #1b4a2f; }
+.pf-top .modeswitch { margin-left: auto; }
+
+.pf-body { display: flex; gap: 24px; padding: 4px 32px 40px; max-width: 1480px; margin: 0 auto; align-items: flex-start; }
+.pf-people { flex: 0 0 290px; display: grid; gap: 6px; position: sticky; top: 56px; }
+.pf-people h2 { font-size: 17px; font-weight: 700; margin: 6px 0 8px; }
+.pf-people button { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border: 1px solid transparent; border-radius: 16px; background: none; text-align: left; transition: background-color .15s, transform .15s; }
+.pf-people button:hover { background: rgb(255 255 255 / .6); }
+.pf-people button[aria-pressed="true"] { background: var(--surface); border-color: var(--line); box-shadow: 0 6px 16px -10px rgb(20 60 35 / .4); }
+.pf-people button > span:nth-child(2) { flex: 1; min-width: 0; }
+.pf-people b { display: block; font-weight: 650; }
+.pf-people small { color: var(--muted); font-size: 13.5px; }
+.pf-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--in); }
+.pf-dot.is-limited { background: #e08a17; }
+.pf-dot.is-off { background: none; box-shadow: inset 0 0 0 1.5px #9aa89f; }
+
+.pf-main { flex: 1; min-width: 0; display: grid; gap: 16px; }
+.pf-hero { display: flex; align-items: center; gap: 18px; padding: 22px 26px; background: #1b4a2f; color: #f1f7f0; border-radius: 20px; }
+.pf-hero h2 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.pf-hero p { color: #b9d3c0; margin-top: 4px; }
+.pf-hero .avatar { box-shadow: 0 0 0 3px rgb(255 255 255 / .18); }
+.pf-next { margin-left: auto !important; margin-top: 0 !important; text-align: right; display: grid; gap: 2px; }
+.pf-next span { font-size: 13.5px; color: #b9d3c0; }
+.pf-next b { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -.01em; }
+
+.pf-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.pf-tabs button { padding: 10px 14px; border: 0; background: none; font-weight: 650; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.pf-tabs button:hover { color: var(--ink); }
+.pf-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.pf-cols { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pf-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
+.pf-panel h3 { font-size: 18px; font-weight: 700; }
+.pf-lede { color: var(--muted); font-size: 14.5px; margin: 4px 0 12px !important; max-width: 60ch; }
+.pf-weekly { max-width: 620px; }
+
+.pf-month-head { display: flex; align-items: center; margin-bottom: 8px; }
+.pf-month-head h3 { flex: 1; }
+.pf-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.pf-dow { text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+.pf-month-grid button { display: grid; justify-items: center; align-content: center; gap: 3px; aspect-ratio: 1; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; transition: background-color .12s; }
+.pf-month-grid button:hover { background: var(--sunk); }
+.pf-month-grid button b { font-weight: 550; font-size: 14.5px; line-height: 1; }
+.pf-month-grid button i, .pf-key i { width: 6px; height: 6px; border-radius: 50%; background: var(--in); }
+.pf-month-grid .is-limited i, .pf-key .is-limited { background: #e08a17; }
+.pf-month-grid .is-off i, .pf-key .is-off { background: none; box-shadow: inset 0 0 0 1.5px #9aa89f; }
+.pf-month-grid .is-off b { color: var(--muted); font-weight: 400; }
+.pf-month-grid .is-past { opacity: .45; }
+.pf-month-grid .is-today { border-color: var(--ink); }
+.pf-month-grid button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.pf-month-grid button[aria-pressed="true"] b { color: #fff; font-weight: 700; }
+.pf-month-grid button[aria-pressed="true"] i { background: #fff; box-shadow: none; }
+.pf-month-grid button[aria-pressed="true"].is-off i { background: none; box-shadow: inset 0 0 0 1.5px #fff; }
+.pf-key { list-style: none; display: flex; gap: 16px; margin: 12px 0 0; padding: 0; font-size: 13px; color: var(--muted); }
+.pf-key li { display: inline-flex; align-items: center; gap: 6px; }
+.pf-key i { width: 8px; height: 8px; }
+
+.pf-form { max-width: 560px; }
+.pf-day, .pf-edit { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pf-day-hours { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 8px !important; }
+.pf-day-note { margin-top: 12px !important; padding: 10px 14px; background: var(--lim-bg); color: #5a2f00; border-radius: var(--radius); font-size: 14.5px; }
+
+.pf-agenda ol { list-style: none; margin: 10px -10px -8px; padding: 0; }
+.pf-agenda ol li + li { border-top: 1px solid var(--line); }
+.pf-agenda ol button { display: flex; align-items: center; gap: 16px; width: 100%; padding: 10px; border: 0; border-radius: var(--radius); background: none; text-align: left; transition: background-color .12s; }
+.pf-agenda ol button:hover { background: #f3f7f3; }
+.pf-agenda ol button[aria-pressed="true"] { background: var(--sunk); }
+.pf-ag-date { flex: 0 0 48px; display: grid; justify-items: center; }
+.pf-ag-date small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.pf-ag-date b { font-size: 21px; font-weight: 700; line-height: 1.1; }
+.pf-ag-main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.pf-ag-main b { font-weight: 650; }
+.pf-ag-main small { color: var(--lim); font-size: 13.5px; }
+.pf-agenda .is-off .pf-ag-main b { color: var(--muted); font-weight: 450; }
+.pf-agenda .is-off .pf-ag-main small { color: var(--muted); }
