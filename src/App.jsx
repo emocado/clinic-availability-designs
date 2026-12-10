@@ -1,5 +1,6 @@
 import { useStore, useHash } from './lib/store'
 import Home from './designs/Home'
+import Planner from './planner/Planner'
 import Ledger from './designs/Ledger'
 import Roster from './designs/Roster'
 import Board from './designs/Board'
@@ -23,13 +24,14 @@ export default function App() {
   return (
     <>
       <nav className="review" aria-label="Design review">
-        <a className="review-home" href="#home">Clinic calendar designs</a>
+        <a className="review-home" href="#planner" aria-current={!current && hash !== 'home' ? 'page' : undefined}>Combined design</a>
+        <a href="#home" aria-current={hash === 'home' ? 'page' : undefined}>Earlier designs</a>
         {DESIGNS.map((d, i) => (
           <a key={d.id} href={`#${d.id}`} aria-current={current?.id === d.id ? 'page' : undefined}>{i + 1}. {d.name}</a>
         ))}
-        <button type="button" onClick={() => dispatch({ type: 'reset' })}>Reset sample data</button>
+        <button type="button" onClick={() => { dispatch({ type: 'reset' }); window.dispatchEvent(new Event('reset-sample')) }}>Reset sample data</button>
       </nav>
-      {current ? <current.C /> : <Home />}
+      {current ? <current.C /> : hash === 'home' ? <Home /> : <Planner />}
     </>
   )
 }

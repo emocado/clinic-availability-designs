@@ -1,4 +1,13 @@
-# Clinic availability calendar: four designs
+# Clinic availability calendar designs
+
+## Combined design (the default page)
+
+Three doctors are available around the clock unless they add a restriction (a blocked time on a date).
+Patients pick a time window and the doctors they need; the app says whether every chosen doctor is free
+and suggests the nearest time that works. Doctor rows stay pinned on a 24-hour timeline while patient
+visits scroll underneath. Code: `src/planner/`.
+
+## Earlier designs
 
 Four working React designs for the same app: clinic staff set when they are in, and patients check
 before they visit. Desktop first. Sample data only; the clinic and people are made up.

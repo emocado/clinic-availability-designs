@@ -8,7 +8,8 @@ body { margin: 0; background: #16181a; }
 .review a { color: inherit; text-decoration: none; height: 28px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 6px; white-space: nowrap; transition: background-color .15s, color .15s; }
 .review a:hover { background: #2a2e32; color: #fff; }
 .review a[aria-current="page"] { background: #f2f0ea; color: #16181a; }
-.review .review-home { font-weight: 650; color: #fff; margin-right: 10px; }
+.review .review-home { font-weight: 650; color: #fff; }
+.review a[href="#home"] { margin-right: 10px; }
 .review button { margin-left: auto; height: 28px; padding: 0 10px; border: 1px solid #3a3f44; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
 .review button:hover { color: #fff; border-color: #6b7279; }
 .review :focus-visible { outline: 2px solid #f2f0ea; outline-offset: 2px; }
