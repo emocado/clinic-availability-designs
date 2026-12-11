@@ -2,10 +2,16 @@
 
 ## Combined design (the default page)
 
-Three doctors are available around the clock unless they add a restriction (a blocked time on a date).
-Patients pick a time window and the doctors they need; the app says whether every chosen doctor is free
-and suggests the nearest time that works. Doctor rows stay pinned on a 24-hour timeline while patient
-visits scroll underneath. Code: `src/planner/`.
+Three roles, switched at the top right:
+
+- **Doctor**: enters available times, not-available times, or both, per date. A date with nothing entered
+  shows as "Input needed".
+- **Patient**: picks a reason for the visit and a time window. The reason decides which doctors are needed;
+  the app says whether they are all free, names any clash, and suggests the nearest time that works.
+- **Admin**: edits the rules mapping each visit reason to the doctors it needs.
+
+Doctor rows stay pinned on a 24-hour timeline (day or week view) while patient visits scroll underneath.
+Times can be typed to the minute or set by dragging the bar on the timeline. Code: `src/planner/`.
 
 ## Earlier designs
 
